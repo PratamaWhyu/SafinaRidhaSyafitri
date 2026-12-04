@@ -70,6 +70,40 @@ section,footer{padding:clamp(72px,12vw,150px) 6vw;max-width:1200px;margin:auto}
 .reveal-right.active {
     transform: translateX(0);
 }
+/* Tombol Kirim Ucapan */
+#wForm .btn {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 56px;
+    padding: 1rem 2rem;
+
+    background: #382335 !important;
+    color: #ffffff !important;
+    border: 1px solid #382335 !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+
+    box-shadow: 0 6px 20px rgba(56, 35, 53, 0.18);
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+/* Hover effect */
+#wForm .btn:hover {
+    background: #24162d !important;
+    border-color: #24162d !important;
+    color: #ffffff !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(56, 35, 53, 0.25);
+}
 /* Perbaikan tombol Kirim Jawaban RSVP Safina */
 #rsvpForm .btn {
     display: flex !important;
