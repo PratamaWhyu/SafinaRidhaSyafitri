@@ -133,6 +133,28 @@ $('#openBtn').onclick = () => {
   setTimeout(() => $$('.hero .rv').forEach((e, i) => setTimeout(() => e.classList.add('in'), i * 450)), 500);
   setTimeout(startAutoScroll, 1500);
 };
+document.addEventListener("DOMContentLoaded", () => {
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                } else {
+                    entry.target.classList.remove("active");
+                }
+            });
+        },
+        {
+            threshold: 0.15
+        }
+    );
+
+    revealElements.forEach((element) => {
+        observer.observe(element);
+    });
+});
 
 /* Reveal saat scroll dan navigasi aktif */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
