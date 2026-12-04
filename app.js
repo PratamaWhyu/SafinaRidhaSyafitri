@@ -82,15 +82,7 @@ function pause() {
 mb.onclick = () => musicPlaying ? pause() : play().catch(() => setM(false));
 
 /* Buka undangan */
-const guestName = $('#guestName'), recipientGreeting = $('#recipientGreeting');
-const linkedGuestName = new URLSearchParams(location.search).get('to')?.trim() || '';
-if (linkedGuestName) guestName.value = linkedGuestName.slice(0, guestName.maxLength);
-function updateRecipientGreeting() {
-  const name = guestName.value.trim();
-  recipientGreeting.textContent = name ? `Undangan istimewa untuk ${name}` : 'Undangan istimewa untuk';
-}
-guestName.addEventListener('input', updateRecipientGreeting);
-updateRecipientGreeting();
+
 let autoScrollFrame = 0, autoScrolling = false, previousScrollBehavior = '';
 function stopAutoScroll() {
   if (!autoScrolling) return;
@@ -125,13 +117,23 @@ function startAutoScroll() {
   autoScrollFrame = requestAnimationFrame(step);
 }
 $('#openBtn').onclick = () => {
-  const name = guestName.value.trim();
-  if (name) recipientGreeting.textContent = `Undangan istimewa untuk ${name}`;
-  $('#open').classList.add('go'); document.body.classList.remove('locked');
-  if (!reduce) burst(); play(); scrollTo(0, 0);
-  setTimeout(() => $('#open').remove(), 1500);
-  setTimeout(() => $$('.hero .rv').forEach((e, i) => setTimeout(() => e.classList.add('in'), i * 450)), 500);
-  setTimeout(startAutoScroll, 1500);
+    $('#open').classList.add('go');
+    document.body.classList.remove('locked');
+
+    if (!reduce) burst();
+
+    play();
+    scrollTo(0, 0);
+
+    setTimeout(() => $('#open').remove(), 1500);
+
+    setTimeout(() => {
+        $$('.hero .rv').forEach((e, i) => {
+            setTimeout(() => e.classList.add('in'), i * 450);
+        });
+    }, 500);
+
+    setTimeout(startAutoScroll, 1500);
 };
 document.addEventListener("DOMContentLoaded", () => {
     const revealElements = document.querySelectorAll(".reveal");
